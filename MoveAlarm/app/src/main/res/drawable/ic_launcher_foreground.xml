@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deux empreintes décalées : semelle puis talon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,46 a8,12 0,1 1,0 24 a8,12 0,1 1,0 -24z M44,73 a6,5.5 0,1 1,0 11 a6,5.5 0,1 1,0 -11z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,25 a8,12 0,1 1,0 24 a8,12 0,1 1,0 -24z M64,52 a6,5.5 0,1 1,0 11 a6,5.5 0,1 1,0 -11z" />
+</vector>
