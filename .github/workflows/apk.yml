@@ -1,0 +1,27 @@
+name: APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: MoveAlarm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew testDebugUnitTest assembleDebug
+      - run: |
+          cp app/build/outputs/apk/debug/app-debug.apk MoveAlarm.apk
+          gh release create "v${{ github.run_number }}" MoveAlarm.apk --title "MoveAlarm ${{ github.run_number }}" --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
